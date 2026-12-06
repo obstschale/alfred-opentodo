@@ -6,6 +6,8 @@ Format based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-06
+
 ### Added
 
 - **Alfred Workflow for OpenTodo** with the following features:
