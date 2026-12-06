@@ -1,0 +1,14 @@
+{
+  "name": "alfred-opentodo",
+  "version": "0.1.0",
+  "description": "Alfred Workflow für Open Todo",
+  "private": true,
+  "scripts": {
+    "build": "bash build.sh",
+    "generate-plist": "node src/generate-plist.js"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  }
+}

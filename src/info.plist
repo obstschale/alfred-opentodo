@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>bundleid</key>
+  <string>de.obstschale.alfred-opentodo</string>
+  <key>category</key>
+  <string>Productivity</string>
+  <key>connections</key>
+  <dict>
+  <key>1A2B3C4D-5E6F-4A7B-8C9D-0E1F2A3B4C5D</key>
+  <array>
+      <dict>
+  <key>destinationuid</key>
+  <string>2B3C4D5E-6F7A-4B8C-9D0E-1F2A3B4C5D6E</string>
+  <key>order</key>
+  <integer>0</integer>
+      </dict>
+    </array>
+  <key>3C4D5E6F-7A8B-4C9D-0E1F-2A3B4C5D6E7F</key>
+  <array>
+      <dict>
+  <key>destinationuid</key>
+  <string>4D5E6F7A-8B9C-4D0E-1F2A-3B4C5D6E7F80</string>
+  <key>order</key>
+  <integer>0</integer>
+      </dict>
+    </array>
+  </dict>
+  <key>createdby</key>
+  <string>obstschale</string>
+  <key>description</key>
+  <string>Todos via ot CLI zu OpenTodo hinzufügen, fällige ansehen und erledigen.</string>
+  <key>disabled</key>
+  <false/>
+  <key>name</key>
+  <string>OpenTodo</string>
+  <key>objects</key>
+  <array>
+    <dict>
+    <key>config</key>
+    <dict>
+  <key>keyword</key>
+  <string>td</string>
+  <key>title</key>
+  <string>OpenTodo</string>
+  <key>subtext</key>
+  <string>Todo hinzufügen und fällige Aufgaben anzeigen</string>
+  <key>script</key>
+  <string>if command -v node &gt;/dev/null 2&gt;&amp;1; then
+  NODE=node
+elif [ -x /opt/homebrew/bin/node ]; then
+  NODE=/opt/homebrew/bin/node
+elif [ -x /usr/local/bin/node ]; then
+  NODE=/usr/local/bin/node
+else
+  echo '{"items":[{"title":"Node.js nicht gefunden","subtitle":"Bitte Node.js installieren (brew install node)","valid":false}]}'
+  exit 0
+fi
+"$NODE" scripts/filter.js "{query}"</string>
+  <key>type</key>
+  <integer>0</integer>
+  <key>withspace</key>
+  <true/>
+  <key>argumenttype</key>
+  <integer>1</integer>
+  <key>runningsubtext</key>
+  <string>Lade Todos…</string>
+  <key>alfredfiltersresults</key>
+  <false/>
+  <key>alfredfiltersresultsmatchmode</key>
+  <integer>0</integer>
+  <key>queuedelayimmediatelyinitially</key>
+  <true/>
+  <key>queuedelaymode</key>
+  <integer>0</integer>
+  <key>queuemode</key>
+  <integer>1</integer>
+  <key>inputstring</key>
+  <string></string>
+    </dict>
+  <key>type</key>
+  <string>alfred.workflow.input.scriptfilter</string>
+  <key>uid</key>
+  <string>1A2B3C4D-5E6F-4A7B-8C9D-0E1F2A3B4C5D</string>
+  <key>version</key>
+  <integer>1</integer>
+  </dict>
+    <dict>
+    <key>config</key>
+    <dict>
+  <key>script</key>
+  <string>if command -v node &gt;/dev/null 2&gt;&amp;1; then
+  NODE=node
+elif [ -x /opt/homebrew/bin/node ]; then
+  NODE=/opt/homebrew/bin/node
+elif [ -x /usr/local/bin/node ]; then
+  NODE=/usr/local/bin/node
+else
+  echo '{"items":[{"title":"Node.js nicht gefunden","subtitle":"Bitte Node.js installieren (brew install node)","valid":false}]}'
+  exit 0
+fi
+"$NODE" scripts/dispatch.js "{query}"</string>
+  <key>type</key>
+  <integer>0</integer>
+    </dict>
+  <key>type</key>
+  <string>alfred.workflow.action.script</string>
+  <key>uid</key>
+  <string>2B3C4D5E-6F7A-4B8C-9D0E-1F2A3B4C5D6E</string>
+  <key>version</key>
+  <integer>1</integer>
+  </dict>
+    <dict>
+    <key>config</key>
+    <dict>
+  <key>keyword</key>
+  <string>tdws</string>
+  <key>title</key>
+  <string>OpenTodo Workspace</string>
+  <key>subtext</key>
+  <string>Workspace auswählen</string>
+  <key>script</key>
+  <string>if command -v node &gt;/dev/null 2&gt;&amp;1; then
+  NODE=node
+elif [ -x /opt/homebrew/bin/node ]; then
+  NODE=/opt/homebrew/bin/node
+elif [ -x /usr/local/bin/node ]; then
+  NODE=/usr/local/bin/node
+else
+  echo '{"items":[{"title":"Node.js nicht gefunden","subtitle":"Bitte Node.js installieren (brew install node)","valid":false}]}'
+  exit 0
+fi
+"$NODE" scripts/workspaces.js "{query}"</string>
+  <key>type</key>
+  <integer>0</integer>
+  <key>withspace</key>
+  <true/>
+  <key>argumenttype</key>
+  <integer>1</integer>
+  <key>runningsubtext</key>
+  <string>Lade Workspaces…</string>
+  <key>alfredfiltersresults</key>
+  <false/>
+  <key>alfredfiltersresultsmatchmode</key>
+  <integer>0</integer>
+  <key>queuedelayimmediatelyinitially</key>
+  <true/>
+  <key>queuedelaymode</key>
+  <integer>0</integer>
+  <key>queuemode</key>
+  <integer>1</integer>
+  <key>inputstring</key>
+  <string></string>
+    </dict>
+  <key>type</key>
+  <string>alfred.workflow.input.scriptfilter</string>
+  <key>uid</key>
+  <string>3C4D5E6F-7A8B-4C9D-0E1F-2A3B4C5D6E7F</string>
+  <key>version</key>
+  <integer>1</integer>
+  </dict>
+    <dict>
+    <key>config</key>
+    <dict>
+  <key>script</key>
+  <string>if command -v node &gt;/dev/null 2&gt;&amp;1; then
+  NODE=node
+elif [ -x /opt/homebrew/bin/node ]; then
+  NODE=/opt/homebrew/bin/node
+elif [ -x /usr/local/bin/node ]; then
+  NODE=/usr/local/bin/node
+else
+  echo '{"items":[{"title":"Node.js nicht gefunden","subtitle":"Bitte Node.js installieren (brew install node)","valid":false}]}'
+  exit 0
+fi
+"$NODE" scripts/select-ws.js "{query}"</string>
+  <key>type</key>
+  <integer>0</integer>
+    </dict>
+  <key>type</key>
+  <string>alfred.workflow.action.script</string>
+  <key>uid</key>
+  <string>4D5E6F7A-8B9C-4D0E-1F2A-3B4C5D6E7F80</string>
+  <key>version</key>
+  <integer>1</integer>
+  </dict>
+  </array>
+  <key>uidata</key>
+  <dict>
+  <key>1A2B3C4D-5E6F-4A7B-8C9D-0E1F2A3B4C5D</key>
+  <dict>
+  <key>xpos</key>
+  <integer>100</integer>
+  <key>ypos</key>
+  <integer>100</integer>
+    </dict>
+  <key>2B3C4D5E-6F7A-4B8C-9D0E-1F2A3B4C5D6E</key>
+  <dict>
+  <key>xpos</key>
+  <integer>400</integer>
+  <key>ypos</key>
+  <integer>100</integer>
+    </dict>
+  <key>3C4D5E6F-7A8B-4C9D-0E1F-2A3B4C5D6E7F</key>
+  <dict>
+  <key>xpos</key>
+  <integer>100</integer>
+  <key>ypos</key>
+  <integer>300</integer>
+    </dict>
+  <key>4D5E6F7A-8B9C-4D0E-1F2A-3B4C5D6E7F80</key>
+  <dict>
+  <key>xpos</key>
+  <integer>400</integer>
+  <key>ypos</key>
+  <integer>300</integer>
+    </dict>
+  </dict>
+  <key>variables</key>
+  <dict>
+  <key>ot_path</key>
+  <string></string>
+  <key>ot_lang</key>
+  <string>de,en</string>
+  <key>ot_web_url</key>
+  <string></string>
+  </dict>
+  <key>variablesdontexport</key>
+  <array/>
+  <key>version</key>
+  <string>0.1.0</string>
+  <key>webaddress</key>
+  <string>https://github.com/obstschale/alfred-opentodo</string>
+</dict>
+</plist>
